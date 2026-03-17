@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Student Portal</title>
+  <link rel="stylesheet" href="/css/register.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="split-container">
+    
+    <!-- Left Promotional Side -->
+    <div class="brand-section">
+      <div class="brand-content">
+        <h2>Start Your Learning Journey Here</h2>
+        <p>Join thousands of students and access world-class courses designed to accelerate your career and expand your knowledge.</p>
+      </div>
+    </div>
+
+    <!-- Right Form Side -->
+    <div class="form-section">
+      <div class="form-wrapper">
+        <h3>Create an Account</h3>
+        <p class="subtitle">Enter your details below to get started</p>
+
+        <% if (msg) { %>
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i> <%= msg %>
+          </div>
+        <% } %>
+        
+        <% if (errors && errors.length > 0) { %>
+          <div class="alert alert-error">
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <% errors.forEach(function(error) { %>
+                <span><i class="fas fa-exclamation-circle"></i> <%= error.msg %></span>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+
+        <form action="/register" method="POST">
+          
+          <div class="input-box">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" required id="name" placeholder="E.g. John Doe" value="<%= typeof formData !== 'undefined' ? formData.name : '' %>">
+          </div>
+
+          <div class="input-box">
+            <label for="email">Email Address</label>
+            <input type="email" name="email" required id="email" placeholder="name@example.com" value="<%= typeof formData !== 'undefined' ? formData.email : '' %>">
+          </div>
+          
+          <div class="input-box">
+            <label for="password">Password</label>
+            <input type="password" name="password" required id="password" placeholder="Create a strong password">
+          </div>
+
+          <div class="input-box">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" name="confirmPassword" required id="confirmPassword" placeholder="Confirm your password">
+          </div>
+          
+          <button type="submit" class="btn-register">
+            Create Account <i class="fas fa-arrow-right"></i>
+          </button>
+          
+        </form>
+        
+        <div class="login-link">
+          Already have an account? <a href="/login">Sign in</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

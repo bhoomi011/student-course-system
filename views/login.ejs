@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Student Portal</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+
+  <div class="auth-container">
+    <h2>Welcome Back</h2>
+
+    <% if (msg) { %>
+      <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> <%= msg %>
+      </div>
+    <% } %>
+    
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <% errors.forEach(function(error) { %>
+          <div><i class="fas fa-exclamation-circle"></i> <%= error.msg %></div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      
+      <div class="input-group">
+        <input type="email" name="email" required id="email" autocomplete="off">
+        <label for="email">Email Address</label>
+      </div>
+      
+      <div class="input-group">
+        <input type="password" name="password" required id="password">
+        <label for="password">Password</label>
+      </div>
+      
+      <button type="submit">
+        <span>Login</span> <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+      </button>
+      
+    </form>
+    
+    <div class="auth-link">
+      <p>Don't have an account? <a href="/register">Register here</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

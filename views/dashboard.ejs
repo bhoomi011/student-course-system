@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+  
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <h2><span><i class="fas fa-graduation-cap"></i></span> EduPortal</h2>
+    
+    <div class="nav-links">
+      <a href="/dashboard" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="#"><i class="fas fa-book"></i> My Courses</a>
+      <a href="#"><i class="fas fa-calendar-alt"></i> Schedule</a>
+      <a href="#"><i class="fas fa-user-circle"></i> Profile</a>
+    </div>
+    
+    <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <!-- Top Header -->
+    <header class="header stagger-1">
+      <div>
+        <h1>Welcome back! 👋</h1>
+        <p style="color: #64748b; margin-top: 5px;">Here's what's happening with your courses today.</p>
+      </div>
+      
+      <div class="user-profile">
+        <div class="avatar">
+          <%= user.name.charAt(0).toUpperCase() %>
+        </div>
+        <div class="user-info">
+          <div style="font-weight: 600; color: #1e293b;"><%= user.name %></div>
+          <div style="font-size: 12px; color: #64748b;">Role: Student</div>
+        </div>
+      </div>
+    </header>
+
+    <% if (msg) { %>
+      <div class="msg-alert stagger-1">
+        <i class="fas fa-info-circle" style="margin-right: 8px;"></i> <%= msg %>
+      </div>
+    <% } %>
+
+    <!-- Registered Courses Section -->
+    <h2 class="section-title stagger-2"><i class="fas fa-bookmark" style="color: #3b82f6;"></i> My Learning Path</h2>
+    
+    <% if (user.registeredCourses && user.registeredCourses.length > 0) { %>
+      <div class="course-grid stagger-3">
+        <% user.registeredCourses.forEach((course) => { %>
+          <div class="course-card">
+            <div class="course-header">
+              <h3><%= course.courseName %></h3>
+              <span class="course-code"><%= course.courseCode %></span>
+            </div>
+            
+            <div class="course-details">
+              <div class="detail-row"><i class="fas fa-user-tie"></i> <%= course.instructor %></div>
+              <div class="detail-row"><i class="far fa-clock"></i> <%= course.schedule %></div>
+              <div class="detail-row"><i class="fas fa-star" style="color: #fbbf24;"></i> <%= course.credits %> Credits</div>
+            </div>
+            
+            <div class="card-actions">
+              <form action="/drop-course" method="POST">
+                <input type="hidden" name="courseId" value="<%= course._id %>">
+                <button type="submit" class="btn btn-danger">
+                  <i class="fas fa-minus-circle"></i> Drop Course
+                </button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state stagger-3" style="margin-bottom: 50px;">
+        <i class="fas fa-folder-open"></i>
+        <h3>No courses registered yet</h3>
+        <p>Browse the available courses below and start learning!</p>
+      </div>
+    <% } %>
+
+    <!-- Available Courses Section -->
+    <h2 class="section-title stagger-4"><i class="fas fa-compass" style="color: #10b981;"></i> Explore Courses</h2>
+    
+    <div class="course-grid stagger-4">
+      <% allCourses.forEach(course => { %>
+        <div class="course-card">
+          <div class="course-header">
+            <h3><%= course.courseName %></h3>
+            <span class="course-code"><%= course.courseCode %></span>
+          </div>
+          
+          <div class="course-details">
+            <div class="detail-row"><i class="fas fa-user-tie"></i> <%= course.instructor %></div>
+            <div class="detail-row"><i class="far fa-clock"></i> <%= course.schedule %></div>
+            <div class="detail-row"><i class="fas fa-star" style="color: #fbbf24;"></i> <%= course.credits %> Credits</div>
+            <p class="course-desc"><%= course.description %></p>
+          </div>
+          
+          <div class="progress-container">
+            <div class="progress-header">
+              <span>Enrollment</span>
+              <span><%= course.enrolled %> / <%= course.capacity %> Students</span>
+            </div>
+            <% const fillPercentage = Math.min((course.enrolled / course.capacity) * 100, 100); %>
+            <div class="progress-bar">
+              <div class="progress-fill <%= fillPercentage >= 100 ? 'full' : '' %>" style="width: <%= fillPercentage %>%;"></div>
+            </div>
+          </div>
+          
+          <div class="card-actions">
+           <% if (typeof registeredIds !== 'undefined' && registeredIds.includes(course._id.toString())) { %>
+              <button class="btn btn-disabled" disabled>
+                <i class="fas fa-check"></i> Enrolled
+              </button>
+            <% } else if (course.enrolled >= course.capacity) { %>
+              <button class="btn btn-full" disabled>
+                <i class="fas fa-lock"></i> Class Full
+              </button>
+            <% } else { %>
+              <form action="/register-course" method="POST">
+                <input type="hidden" name="courseId" value="<%= course._id %>">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-plus"></i> Enroll Now
+                </button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
